@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Photo Gallery — @LIEXIANDE</title>
+  <title>EVENTS by LIEXIANDE</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,43 +81,38 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- VIEW 1: CLIENT EVENT GALLERY VIEW (PARALLAX & ZOOM HERO)  -->
+  <!-- VIEW 1: CLIENT EVENT GALLERY VIEW (PARALLAX & ZOOM)       -->
   <!-- ========================================================= -->
   <div id="clientGalleryView" class="hidden min-h-screen bg-[#0B0B0C] text-[#F5F5F7]">
-    
+
     <!-- 1. PARALLAX & SCROLL-ZOOM HERO SECTION -->
     <header id="eventHeroSection" class="relative w-full h-[88vh] min-h-[560px] flex flex-col justify-center items-center text-center overflow-hidden px-6">
-      
-      <!-- Parallax Slideshow Background Wrapper -->
+
+      <!-- Parallax Background Layer with Dual-Buffer Smooth Crossfade Slideshow -->
       <div id="parallaxHeroBg" class="absolute -inset-12 scale-105 opacity-55">
-        <div 
+        <div
           id="heroSlideLayerA"
           class="hero-slide-layer absolute inset-0 bg-cover bg-center opacity-100"
           style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1920&q=85');">
         </div>
-        <div 
+        <div
           id="heroSlideLayerB"
           class="hero-slide-layer absolute inset-0 bg-cover bg-center opacity-0">
         </div>
       </div>
 
-      <!-- Modern Atmospheric Gradient & Radial Glow -->
+      <!-- Dark Editorial Vignette & Gradient Overlay -->
       <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-[#0B0B0C]"></div>
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#0B0B0C_92%)] opacity-80"></div>
 
-      <!-- Minimalist Top Bar -->
-      <div class="absolute top-6 left-0 right-0 z-20 px-6 sm:px-10 flex items-center justify-between">
-        <span class="text-[10px] tracking-[0.34em] uppercase text-white/75 font-medium">
+      <!-- Top Minimal Brand Header -->
+      <div class="absolute top-6 left-0 right-0 z-20 px-6 sm:px-10 flex items-center justify-center sm:justify-start">
+        <span class="text-[10px] tracking-[0.34em] uppercase text-white/80 font-medium">
           by @LIEXIANDE
         </span>
-        <button 
-          onclick="openAdminView()"
-          class="cursor-pointer bg-white/10 hover:bg-white hover:text-black text-white/90 border border-white/20 px-3.5 py-1.5 rounded-full text-[10px] tracking-[0.18em] uppercase backdrop-blur-md transition-all">
-          ⚙ Admin
-        </button>
       </div>
 
-      <!-- Center Scroll-Zoom Hero Text -->
+      <!-- Center Parallax & Zoom-on-Scroll Title + Quotes Block -->
       <div id="parallaxHeroText" class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
         <span id="heroEventSubtitle" class="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#E2C275] mb-5 font-medium">
           OFFICIAL EVENT DOCUMENTATION
@@ -129,12 +124,10 @@
 
         <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#E2C275] to-transparent mb-6"></div>
 
-        <!-- Event Quotes Display on Cover -->
         <p id="heroEventQuote" class="font-serif italic text-lg sm:text-xl md:text-2xl text-white/90 font-normal max-w-2xl leading-relaxed tracking-wide mb-10 px-2 drop-shadow-md">
           &ldquo;Every moment captured here is a memory meant to be cherished forever.&rdquo;
         </p>
 
-        <!-- Smooth Scroll CTA -->
         <a href="#gallerySection" class="group inline-flex items-center gap-3 bg-white text-black hover:bg-[#E2C275] px-8 py-3.5 rounded-full text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 shadow-xl">
           <span>Jelajahi Galeri</span>
           <svg class="w-4 h-4 transform group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -142,11 +135,11 @@
           </svg>
         </a>
 
-        <!-- Slideshow Dot Indicators (Tampil otomatis jika Cover > 1) -->
+        <!-- Slideshow Indicator Dots (Muncul otomatis jika Cover > 1 foto) -->
         <div id="heroSlideshowDots" class="hidden mt-7 items-center justify-center gap-2"></div>
       </div>
 
-      <!-- Scroll Down Indicator Line -->
+      <!-- Bottom Scroll Cue -->
       <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 opacity-60">
         <span class="text-[9px] tracking-[0.3em] uppercase text-white/70">Scroll</span>
         <div class="w-[1px] h-6 bg-gradient-to-b from-white to-transparent"></div>
@@ -156,11 +149,9 @@
     <!-- 2. STICKY GLASSMORPHISM TOOLBAR -->
     <nav id="gallerySection" class="sticky top-0 z-40 bg-[#0B0B0C]/85 backdrop-blur-xl border-y border-white/10 px-4 sm:px-8 lg:px-12 py-3.5">
       <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        
-        <!-- Dynamic Category / Subfolder Tabs -->
         <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-          <button 
-            id="tabAll" 
+          <button
+            id="tabAll"
             onclick="setFilter('all')"
             class="cursor-pointer px-4 py-2 rounded-full text-xs tracking-[0.14em] uppercase bg-white text-black font-semibold whitespace-nowrap transition-all">
             Semua Foto (<span id="tabAllCount">0</span>)
@@ -168,12 +159,11 @@
           <div id="dynamicSubfolderTabs" class="flex items-center gap-2"></div>
         </div>
 
-        <!-- Search & Layout Switcher -->
         <div class="flex items-center justify-between sm:justify-end gap-2.5">
           <div class="relative flex-1 sm:w-60">
-            <input 
-              type="text" 
-              id="searchInput" 
+            <input
+              type="text"
+              id="searchInput"
               oninput="handleSearch(this.value)"
               placeholder="Cari nomor / nama foto..."
               class="w-full bg-white/5 border border-white/10 focus:border-[#E2C275] focus:bg-white/10 rounded-full outline-none pl-9 pr-4 py-2 text-xs tracking-wider text-white placeholder:text-neutral-400 transition-colors"
@@ -184,15 +174,15 @@
           </div>
 
           <div class="flex items-center bg-white/5 border border-white/10 rounded-full p-1">
-            <button 
-              id="btnMasonry" 
+            <button
+              id="btnMasonry"
               onclick="setLayout('masonry')"
               title="Masonry Layout"
               class="cursor-pointer p-1.5 rounded-full bg-white text-black transition-colors">
               <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 2h7v9H2V2zm9 0h7v5h-7V2zm0 7h7v9h-7V9zM2 13h7v5H2v-5z"/></svg>
             </button>
-            <button 
-              id="btnGrid" 
+            <button
+              id="btnGrid"
               onclick="setLayout('grid')"
               title="Grid Layout"
               class="cursor-pointer p-1.5 rounded-full text-neutral-400 hover:text-white transition-colors">
@@ -207,9 +197,9 @@
     <main class="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20">
       <div id="loadingState" class="py-24 text-center bg-white/[0.03] border border-white/10 rounded-2xl p-8">
         <div class="w-8 h-8 border-2 border-[#E2C275] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-        <p class="font-serif text-2xl sm:text-3xl text-white mb-2">Memuat Dokumentasi Acara</p>
+        <p class="font-serif text-2xl sm:text-3xl text-white mb-2">Memuat Galeri Foto Event</p>
         <p class="text-xs tracking-wider text-neutral-400 max-w-md mx-auto leading-relaxed">
-          Tunggu sebentar ya, foto-foto acara sedang dimuat dalam kualitas tinggi...
+          Tunggu sebentar ya, momen-momen terbaik sedang dimuat dalam kualitas optimal...
         </p>
       </div>
 
@@ -224,79 +214,87 @@
       <div id="galleryContainer" class="masonry-grid"></div>
     </main>
 
-    <!-- Minimal Footer -->
-    <footer class="border-t border-white/10 py-8 px-6 text-center text-[11px] tracking-[0.22em] uppercase text-neutral-500">
-      photography by @LIEXIANDE &bull; PHOTOGRAPHY GALLERY
+    <!-- 4. MINIMAL FOOTER -->
+    <footer class="border-t border-white/10 bg-[#080809] py-12 px-6 text-center">
+      <p class="text-[11px] tracking-[0.22em] uppercase text-neutral-500">
+        photography by @LIEXIANDE &bull; EVENTS by LIEXIANDE
+      </p>
     </footer>
   </div>
 
   <!-- ========================================================= -->
-  <!-- VIEW 2: ADMIN PANEL VIEW (DEFAULT LANDING PAGE)           -->
+  <!-- VIEW 2: ADMIN PANEL VIEW (DARK ELEGANT EDITION)           -->
   <!-- ========================================================= -->
-  <div id="adminPanelView" class="min-h-screen bg-[#FAF9F6] text-[#1A1A1A]">
-    <header class="bg-[#141414] text-white border-b border-neutral-800 px-4 sm:px-8 lg:px-12 py-4">
+  <div id="adminPanelView" class="min-h-screen bg-[#0B0B0C] text-[#F5F5F7]">
+    <header class="bg-[#080809]/90 backdrop-blur-xl border-b border-white/10 px-4 sm:px-8 lg:px-12 py-4 sticky top-0 z-30">
       <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
         <div>
-          <p class="text-[10px] tracking-[0.26em] uppercase text-[#B89758]">by @LIEXIANDE &bull; EVENT CONTROL PANEL</p>
-          <h1 class="font-serif text-2xl sm:text-3xl tracking-wide">Admin Event Gallery &amp; Slideshow Cover</h1>
+          <p class="text-[10px] tracking-[0.28em] uppercase text-[#E2C275] font-medium">EVENTS by LIEXIANDE &bull; CONTROL PANEL</p>
+          <h1 class="font-serif text-2xl sm:text-3xl tracking-wide text-white">EVENTS by LIEXIANDE</h1>
         </div>
-        <button id="previewClientGalleryBtn" onclick="closeAdminView()" class="hidden cursor-pointer border border-white/30 hover:bg-white hover:text-[#1A1A1A] px-4 py-2 rounded-lg text-xs tracking-[0.16em] uppercase transition-colors">
+        <button id="previewClientGalleryBtn" onclick="closeAdminView()" class="hidden cursor-pointer border border-white/20 hover:border-[#E2C275] hover:bg-[#E2C275] hover:text-black text-white px-4 py-2 rounded-lg text-xs font-medium tracking-[0.16em] uppercase transition-all">
           👁 Lihat Galeri Event
         </button>
       </div>
     </header>
 
-    <!-- Admin Login Gate -->
-    <div id="adminPinGate" class="max-w-md mx-auto px-4 py-16">
-      <div class="bg-white border border-[#E8E6E1] rounded-2xl p-8 shadow-sm text-center">
-        <div class="w-12 h-12 mx-auto mb-4 bg-[#FAF9F6] border border-[#E8E6E1] rounded-xl flex items-center justify-center text-[#B89758] text-xl">🔒</div>
-        <p class="text-[10px] tracking-[0.25em] uppercase text-[#757575] mb-1">AKSES TERBATAS STUDIO</p>
-        <h2 class="font-serif text-3xl text-[#1A1A1A] mb-2">Login Admin Panel</h2>
-        <p class="text-xs text-[#757575] mb-6 leading-relaxed">
-          Untuk editor, marketing &amp; team <strong>@liexiande</strong><br>
-          Kontak admin <strong>@liexiande</strong> untuk access
+    <!-- Admin Login Gate (Dark Elegant) -->
+    <div id="adminPinGate" class="relative max-w-md mx-auto px-4 py-16 sm:py-24">
+      <div class="pointer-events-none absolute inset-x-0 top-12 mx-auto w-72 h-72 rounded-full bg-[#E2C275]/10 blur-3xl"></div>
+      <div class="relative bg-[#121215]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-8 sm:p-10 shadow-2xl text-center">
+        <div class="w-12 h-12 mx-auto mb-5 bg-white/[0.04] border border-[#E2C275]/30 rounded-xl flex items-center justify-center text-[#E2C275] text-lg shadow-inner">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+        </div>
+        <p class="text-[10px] tracking-[0.28em] uppercase text-[#E2C275] mb-1.5 font-medium">AKSES TERBATAS STUDIO</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white mb-2.5 tracking-wide">Login Admin Panel</h2>
+        <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#E2C275]/60 to-transparent mx-auto mb-3"></div>
+        <p class="text-xs text-neutral-400 mb-7 leading-relaxed">
+          Untuk editor, marketing &amp; team <strong class="text-white font-medium">@liexiande</strong><br>
+          Kontak admin <strong class="text-white font-medium">@liexiande</strong> untuk access
         </p>
 
-        <div class="space-y-3 mb-5 text-left">
+        <div class="space-y-4 mb-6 text-left">
           <div>
-            <label class="block text-[10px] tracking-[0.16em] uppercase text-[#757575] mb-1">Username</label>
-            <input type="text" id="adminUsernameInput" value="admin" placeholder="Masukkan username..." onkeydown="if(event.key==='Enter') document.getElementById('adminPassInput').focus()" class="w-full text-sm font-mono border border-[#E8E6E1] focus:border-[#1A1A1A] bg-[#FAF9F6] focus:bg-white rounded-lg px-3.5 py-2.5 outline-none">
+            <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-400 mb-1.5">Username</label>
+            <input type="text" id="adminUsernameInput" value="admin" placeholder="Masukkan username..." onkeydown="if(event.key==='Enter') document.getElementById('adminPassInput').focus()" class="w-full text-sm font-mono border border-white/10 focus:border-[#E2C275] bg-white/[0.04] focus:bg-white/[0.08] text-white placeholder:text-neutral-500 rounded-lg px-3.5 py-2.5 outline-none transition-colors">
           </div>
           <div>
-            <label class="block text-[10px] tracking-[0.16em] uppercase text-[#757575] mb-1">Password</label>
-            <input type="password" id="adminPassInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-sm font-mono border border-[#E8E6E1] focus:border-[#1A1A1A] bg-[#FAF9F6] focus:bg-white rounded-lg px-3.5 py-2.5 outline-none">
+            <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-400 mb-1.5">Password</label>
+            <input type="password" id="adminPassInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-sm font-mono border border-white/10 focus:border-[#E2C275] bg-white/[0.04] focus:bg-white/[0.08] text-white placeholder:text-neutral-500 rounded-lg px-3.5 py-2.5 outline-none transition-colors">
           </div>
         </div>
 
-        <button id="verifyPinBtn" onclick="verifyAdminLogin()" class="cursor-pointer w-full bg-[#1A1A1A] text-white hover:bg-neutral-800 py-3.5 rounded-lg text-xs font-medium tracking-[0.2em] uppercase transition-colors">
+        <button id="verifyPinBtn" onclick="verifyAdminLogin()" class="cursor-pointer w-full bg-white text-black hover:bg-[#E2C275] py-3.5 rounded-lg text-xs font-semibold tracking-[0.2em] uppercase transition-all shadow-lg">
           Masuk ke Admin Panel
         </button>
       </div>
     </div>
 
-    <!-- Admin Dashboard -->
+    <!-- Admin Dashboard (Dark Elegant) -->
     <div id="adminDashboardContent" class="hidden max-w-5xl mx-auto px-4 sm:px-8 py-8 space-y-8">
       <!-- Active Session Bar -->
-      <div class="bg-white border border-[#E8E6E1] rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="text-[#757575]">Login sebagai:</span>
-          <strong id="loggedInUserLabel" class="font-mono text-[#1A1A1A]">admin</strong>
-          <span id="loggedInRoleBadge" class="bg-[#FAF9F6] border border-[#E8E6E1] text-[10px] uppercase tracking-wider px-2 py-0.5 rounded text-[#B89758]">Owner</span>
+      <div class="bg-[#121215] border border-white/10 rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
+          <span class="text-neutral-400">Login sebagai:</span>
+          <strong id="loggedInUserLabel" class="font-mono text-white">admin</strong>
+          <span id="loggedInRoleBadge" class="bg-white/[0.06] border border-[#E2C275]/30 text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded text-[#E2C275]">Owner</span>
         </div>
-        <button type="button" onclick="logoutAdmin()" class="cursor-pointer text-[11px] tracking-[0.14em] uppercase text-[#D94E4E] hover:underline">
+        <button type="button" onclick="logoutAdmin()" class="cursor-pointer text-[11px] tracking-[0.14em] uppercase text-rose-400 hover:text-rose-300 hover:underline">
           Keluar / Ganti Akun
         </button>
       </div>
 
       <!-- Section 1: Konfigurasi Event Gallery & Cover Slideshow -->
-      <section class="bg-white border border-[#E8E6E1] rounded-2xl p-6 sm:p-8 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-[#E8E6E1]">
+      <section class="bg-[#121215] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/10">
           <div>
-            <p class="text-[10px] tracking-[0.24em] uppercase text-[#B89758] font-medium">EVENT GALLERY MANAGER</p>
-            <h2 class="font-serif text-2xl sm:text-3xl text-[#1A1A1A]">Tambah / Edit Event Gallery</h2>
+            <p class="text-[10px] tracking-[0.24em] uppercase text-[#E2C275] font-medium">EVENT GALLERY MANAGER</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-white">Tambah / Edit Event Gallery</h2>
           </div>
-          <button type="button" onclick="startNewEventForm()" class="cursor-pointer bg-[#FAF9F6] hover:bg-[#1A1A1A] hover:text-white border border-[#E8E6E1] px-4 py-2 rounded-lg text-xs tracking-[0.14em] uppercase transition-colors">
+          <button type="button" onclick="startNewEventForm()" class="cursor-pointer bg-white/[0.06] hover:bg-[#E2C275] hover:text-black text-white border border-white/15 hover:border-[#E2C275] px-4 py-2 rounded-lg text-xs font-medium tracking-[0.14em] uppercase transition-all">
             + Buat Event Baru
           </button>
         </div>
@@ -304,48 +302,48 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-4">
             <div>
-              <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-[#1A1A1A] mb-1.5">Google Drive Folder Link / ID Acara</label>
-              <input type="text" id="adminGdriveInput" oninput="handleGdriveInputChange(this.value)" placeholder="https://drive.google.com/drive/folders/..." class="w-full border border-[#E8E6E1] focus:border-[#1A1A1A] bg-[#FAF9F6] focus:bg-white rounded-lg px-3.5 py-2.5 text-xs font-mono outline-none">
-              <p class="text-[11px] text-[#757575] mt-1.5">Folder ID: <strong id="extractedFolderIdDisplay" class="font-mono text-[#1A1A1A]">-</strong></p>
+              <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-neutral-300 mb-1.5">Google Drive Folder Link / ID Acara</label>
+              <input type="text" id="adminGdriveInput" oninput="handleGdriveInputChange(this.value)" placeholder="https://drive.google.com/drive/folders/..." class="w-full border border-white/10 focus:border-[#E2C275] bg-white/[0.04] focus:bg-white/[0.08] text-white placeholder:text-neutral-500 rounded-lg px-3.5 py-2.5 text-xs font-mono outline-none transition-colors">
+              <p class="text-[11px] text-neutral-400 mt-1.5">Folder ID: <strong id="extractedFolderIdDisplay" class="font-mono text-[#E2C275]">-</strong></p>
             </div>
             <div>
-              <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-[#1A1A1A] mb-1.5">Judul Event / Acara</label>
-              <input type="text" id="adminGalleryTitleInput" placeholder="Contoh: Annual Gala Dinner 2026" class="w-full border border-[#E8E6E1] focus:border-[#1A1A1A] bg-[#FAF9F6] focus:bg-white rounded-lg px-3.5 py-2.5 text-sm outline-none">
+              <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-neutral-300 mb-1.5">Judul Event / Acara</label>
+              <input type="text" id="adminGalleryTitleInput" placeholder="Contoh: Annual Gala Dinner 2026" class="w-full border border-white/10 focus:border-[#E2C275] bg-white/[0.04] focus:bg-white/[0.08] text-white placeholder:text-neutral-500 rounded-lg px-3.5 py-2.5 text-sm outline-none transition-colors">
             </div>
           </div>
 
           <div class="space-y-4">
             <div>
-              <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-[#1A1A1A] mb-1.5">Subjudul / Tanggal &amp; Lokasi Acara</label>
-              <input type="text" id="adminEventSubtitleInput" placeholder="Contoh: BANDUNG • 24 NOVEMBER 2026" class="w-full border border-[#E8E6E1] focus:border-[#1A1A1A] bg-[#FAF9F6] focus:bg-white rounded-lg px-3.5 py-2.5 text-sm outline-none">
+              <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-neutral-300 mb-1.5">Subjudul / Tanggal &amp; Lokasi Acara</label>
+              <input type="text" id="adminEventSubtitleInput" placeholder="Contoh: BANDUNG • 24 NOVEMBER 2026" class="w-full border border-white/10 focus:border-[#E2C275] bg-white/[0.04] focus:bg-white/[0.08] text-white placeholder:text-neutral-500 rounded-lg px-3.5 py-2.5 text-sm outline-none transition-colors">
             </div>
             <div>
-              <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-[#1A1A1A] mb-1.5">Quotes / Ucapan pada Cover</label>
-              <textarea id="adminEventQuoteInput" rows="2" placeholder="Contoh: &quot;Terima kasih telah menjadi bagian dari momen terbaik malam ini.&quot;" class="w-full border border-[#E8E6E1] focus:border-[#1A1A1A] bg-[#FAF9F6] focus:bg-white rounded-lg px-3.5 py-2 text-xs leading-relaxed outline-none resize-none"></textarea>
+              <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-neutral-300 mb-1.5">Quotes / Ucapan pada Cover</label>
+              <textarea id="adminEventQuoteInput" rows="2" placeholder="Contoh: &quot;Terima kasih telah menjadi bagian dari momen terbaik malam ini.&quot;" class="w-full border border-white/10 focus:border-[#E2C275] bg-white/[0.04] focus:bg-white/[0.08] text-white placeholder:text-neutral-500 rounded-lg px-3.5 py-2 text-xs leading-relaxed outline-none resize-none transition-colors"></textarea>
             </div>
-            <div class="bg-[#FAF9F6] border border-[#E8E6E1] rounded-lg p-3.5">
-              <label class="flex items-start gap-3 cursor-pointer text-xs text-[#1A1A1A]">
-                <input type="checkbox" id="adminAllowDownloadInput" checked class="mt-0.5 accent-[#1A1A1A]">
+            <div class="bg-white/[0.03] border border-white/10 rounded-lg p-3.5">
+              <label class="flex items-start gap-3 cursor-pointer text-xs text-neutral-200">
+                <input type="checkbox" id="adminAllowDownloadInput" checked class="mt-0.5 accent-[#E2C275]">
                 <span>
-                  <strong>Izinkan Tamu Download Foto HD</strong>
-                  <span class="block text-[11px] text-[#757575] mt-0.5">Menampilkan tombol unduh langsung pada tiap foto dan lightbox.</span>
+                  <strong class="text-white">Izinkan Tamu Download Foto HD</strong>
+                  <span class="block text-[11px] text-neutral-400 mt-0.5">Menampilkan tombol unduh langsung pada tiap foto dan lightbox.</span>
                 </span>
               </label>
             </div>
           </div>
 
           <!-- Full Width: Cover Slideshow Inputs (Cover 1, Cover 2, dst.) -->
-          <div class="md:col-span-2 pt-4 border-t border-[#E8E6E1]">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="md:col-span-2 pt-4 border-t border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-[#1A1A1A]">
+                <label class="block text-[11px] tracking-[0.15em] uppercase font-medium text-white">
                   Foto Cover Header / Slideshow (Opsional)
                 </label>
-                <p class="text-[11px] text-[#757575] mt-0.5">
-                  Tempelkan link file foto dari Google Drive (<strong>Klik kanan file di GDrive → Bagikan → Salin link</strong>). Jika lebih dari 1 foto, otomatis menjadi slideshow parallax!
+                <p class="text-[11px] text-neutral-400 mt-0.5">
+                  Tempelkan link file foto dari Google Drive (<strong class="text-neutral-200">Klik kanan file di GDrive → Bagikan → Salin link</strong>). Jika lebih dari 1 foto, otomatis menjadi slideshow parallax!
                 </p>
               </div>
-              <button type="button" onclick="addCoverInputRow('')" class="cursor-pointer bg-[#FAF9F6] hover:bg-[#1A1A1A] hover:text-white border border-[#E8E6E1] px-3 py-1.5 rounded-lg text-[10px] font-medium tracking-[0.15em] uppercase transition-colors">
+              <button type="button" onclick="addCoverInputRow('')" class="cursor-pointer bg-white/[0.06] hover:bg-[#E2C275] hover:text-black text-white border border-white/15 hover:border-[#E2C275] px-3 py-1.5 rounded-lg text-[10px] font-medium tracking-[0.15em] uppercase transition-all">
                 + Tambah Cover
               </button>
             </div>
@@ -356,90 +354,94 @@
           </div>
         </div>
 
-        <div class="mt-6 pt-5 border-t border-[#E8E6E1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex-1">
-            <label class="block text-[10px] tracking-[0.18em] uppercase text-[#757575] mb-1">Link Event Gallery Siap Bagikan ke Tamu:</label>
+            <label class="block text-[10px] tracking-[0.18em] uppercase text-neutral-400 mb-1.5">Link Event Gallery Siap Bagikan ke Tamu:</label>
             <div class="flex">
-              <input type="text" id="clientShareLinkOutput" readonly class="w-full bg-[#FAF9F6] border border-[#E8E6E1] rounded-l-lg px-3 py-2 text-xs font-mono outline-none">
-              <button onclick="copyShareLink()" class="cursor-pointer bg-[#FAF9F6] hover:bg-[#1A1A1A] hover:text-white border border-l-0 border-[#E8E6E1] rounded-r-lg px-4 py-2 text-xs tracking-[0.14em] uppercase whitespace-nowrap transition-colors">Copy Link</button>
+              <input type="text" id="clientShareLinkOutput" readonly class="w-full bg-white/[0.04] border border-white/10 text-neutral-200 rounded-l-lg px-3 py-2 text-xs font-mono outline-none">
+              <button onclick="copyShareLink()" class="cursor-pointer bg-white/[0.07] hover:bg-white hover:text-black text-white border border-l-0 border-white/10 px-4 py-2 text-xs tracking-[0.14em] uppercase whitespace-nowrap transition-colors">Copy Link</button>
+              <button type="button" onclick="openShareLinkInBrowser()" title="Buka Galeri di Tab Baru" class="cursor-pointer bg-white/[0.07] hover:bg-[#E2C275] hover:text-black text-white border border-l-0 border-white/10 rounded-r-lg px-3.5 py-2 text-xs tracking-[0.14em] uppercase whitespace-nowrap transition-colors inline-flex items-center gap-1.5">
+                <span>Open</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              </button>
             </div>
           </div>
-          <button id="saveAdminBtn" onclick="saveAdminSettings()" class="cursor-pointer sm:self-end bg-[#1A1A1A] text-white hover:bg-neutral-800 px-8 py-3 rounded-lg text-xs font-medium tracking-[0.2em] uppercase transition-colors">
+          <button id="saveAdminBtn" onclick="saveAdminSettings()" class="cursor-pointer sm:self-end bg-white text-black hover:bg-[#E2C275] px-8 py-3 rounded-lg text-xs font-semibold tracking-[0.2em] uppercase transition-all shadow-lg">
             Simpan Event
           </button>
         </div>
 
         <!-- Daftar Event Gallery Tersimpan -->
-        <div class="mt-8 pt-6 border-t border-[#E8E6E1]">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-xs tracking-[0.16em] uppercase font-semibold text-[#1A1A1A]">
-              Daftar Event Gallery Tersimpan <span id="projectCountBadge" class="text-[#757575] font-normal">(0)</span>
+        <div class="mt-8 pt-6 border-t border-white/10">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-xs tracking-[0.16em] uppercase font-semibold text-white">
+              Daftar Event Gallery Tersimpan <span id="projectCountBadge" class="text-neutral-400 font-normal">(0)</span>
             </h3>
-            <button type="button" onclick="fetchAllProjects()" class="cursor-pointer text-[11px] text-[#757575] hover:text-[#1A1A1A] underline">Refresh Daftar</button>
+            <button type="button" onclick="fetchAllProjects()" class="cursor-pointer text-[11px] text-neutral-400 hover:text-[#E2C275] underline transition-colors">Refresh Daftar</button>
           </div>
-          <div id="savedProjectsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="text-xs text-[#757575] py-3">Memuat daftar event...</div>
+          <div id="savedProjectsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="text-xs text-neutral-400 py-3">Memuat daftar event...</div>
           </div>
         </div>
       </section>
 
       <!-- Section 2: Manajemen User Admin & Password -->
-      <section class="bg-white border border-[#E8E6E1] rounded-2xl p-6 sm:p-8 shadow-xs">
-        <div class="flex items-center justify-between pb-4 mb-6 border-b border-[#E8E6E1]">
+      <section class="bg-[#121215] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
           <div>
-            <p class="text-[10px] tracking-[0.24em] uppercase text-[#B89758] font-medium">KEAMANAN &amp; TIM STUDIO</p>
-            <h2 class="font-serif text-2xl sm:text-3xl text-[#1A1A1A]">Manajemen User Admin &amp; Ganti Password</h2>
+            <p class="text-[10px] tracking-[0.24em] uppercase text-[#E2C275] font-medium">KEAMANAN &amp; TIM STUDIO</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-white">Manajemen User Admin &amp; Ganti Password</h2>
           </div>
-          <span id="adminUserCountBadge" class="text-xs bg-[#FAF9F6] border border-[#E8E6E1] rounded-lg px-3 py-1">1 Akun</span>
+          <span id="adminUserCountBadge" class="text-xs bg-white/[0.05] border border-white/10 text-neutral-300 rounded-lg px-3 py-1">1 Akun</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div class="space-y-6">
-            <div class="bg-[#FAF9F6] border border-[#E8E6E1] rounded-xl p-5">
-              <h3 class="text-xs tracking-[0.16em] uppercase font-semibold text-[#1A1A1A] mb-3">+ Tambah User Baru</h3>
+            <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+              <h3 class="text-xs tracking-[0.16em] uppercase font-semibold text-white mb-3">+ Tambah User Baru</h3>
               <div class="space-y-3">
                 <div>
-                  <label class="block text-[10px] tracking-[0.14em] uppercase text-[#757575] mb-1">Username Baru</label>
-                  <input type="text" id="newAdminUsernameInput" placeholder="Contoh: editor1" class="w-full border border-[#E8E6E1] bg-white rounded-lg px-3 py-2 text-xs font-mono outline-none">
+                  <label class="block text-[10px] tracking-[0.14em] uppercase text-neutral-400 mb-1">Username Baru</label>
+                  <input type="text" id="newAdminUsernameInput" placeholder="Contoh: editor1" class="w-full border border-white/10 focus:border-[#E2C275] bg-black/40 text-white placeholder:text-neutral-500 rounded-lg px-3 py-2 text-xs font-mono outline-none">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[10px] tracking-[0.14em] uppercase text-[#757575] mb-1">Password</label>
-                    <input type="password" id="newAdminPasswordInput" placeholder="Min. 4 karakter" class="w-full border border-[#E8E6E1] bg-white rounded-lg px-3 py-2 text-xs font-mono outline-none">
+                    <label class="block text-[10px] tracking-[0.14em] uppercase text-neutral-400 mb-1">Password</label>
+                    <input type="password" id="newAdminPasswordInput" placeholder="Min. 4 karakter" class="w-full border border-white/10 focus:border-[#E2C275] bg-black/40 text-white placeholder:text-neutral-500 rounded-lg px-3 py-2 text-xs font-mono outline-none">
                   </div>
                   <div>
-                    <label class="block text-[10px] tracking-[0.14em] uppercase text-[#757575] mb-1">Role / Jabatan</label>
-                    <select id="newAdminRoleInput" class="w-full border border-[#E8E6E1] bg-white rounded-lg px-3 py-2 text-xs outline-none">
+                    <label class="block text-[10px] tracking-[0.14em] uppercase text-neutral-400 mb-1">Role / Jabatan</label>
+                    <select id="newAdminRoleInput" class="w-full border border-white/10 focus:border-[#E2C275] bg-[#18181C] text-white rounded-lg px-3 py-2 text-xs outline-none">
                       <option value="Editor">Editor</option>
                       <option value="Admin">Admin</option>
                       <option value="Owner">Owner</option>
                     </select>
                   </div>
                 </div>
-                <button id="addUserBtn" type="button" onclick="handleAddAdminUser()" class="cursor-pointer w-full bg-[#1A1A1A] text-white hover:bg-neutral-800 py-2.5 rounded-lg text-[11px] tracking-[0.16em] uppercase transition-colors">
+                <button id="addUserBtn" type="button" onclick="handleAddAdminUser()" class="cursor-pointer w-full bg-white text-black hover:bg-[#E2C275] py-2.5 rounded-lg text-[11px] font-semibold tracking-[0.16em] uppercase transition-all">
                   + Tambahkan User
                 </button>
               </div>
             </div>
 
-            <div class="bg-[#FAF9F6] border border-[#E8E6E1] rounded-xl p-5">
-              <h3 class="text-xs tracking-[0.16em] uppercase font-semibold text-[#1A1A1A] mb-3">Ubah Password Akun Saya</h3>
+            <div class="bg-white/[0.03] border border-white/10 rounded-xl p-5">
+              <h3 class="text-xs tracking-[0.16em] uppercase font-semibold text-white mb-3">Ubah Password Akun Saya</h3>
               <div class="space-y-3">
                 <div>
-                  <label class="block text-[10px] tracking-[0.14em] uppercase text-[#757575] mb-1">Password Lama</label>
-                  <input type="password" id="oldPasswordInput" placeholder="Masukkan password saat ini" class="w-full border border-[#E8E6E1] bg-white rounded-lg px-3 py-2 text-xs font-mono outline-none">
+                  <label class="block text-[10px] tracking-[0.14em] uppercase text-neutral-400 mb-1">Password Lama</label>
+                  <input type="password" id="oldPasswordInput" placeholder="Masukkan password saat ini" class="w-full border border-white/10 focus:border-[#E2C275] bg-black/40 text-white placeholder:text-neutral-500 rounded-lg px-3 py-2 text-xs font-mono outline-none">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-[10px] tracking-[0.14em] uppercase text-[#757575] mb-1">Password Baru</label>
-                    <input type="password" id="newPasswordInput" placeholder="Min. 4 karakter" class="w-full border border-[#E8E6E1] bg-white rounded-lg px-3 py-2 text-xs font-mono outline-none">
+                    <label class="block text-[10px] tracking-[0.14em] uppercase text-neutral-400 mb-1">Password Baru</label>
+                    <input type="password" id="newPasswordInput" placeholder="Min. 4 karakter" class="w-full border border-white/10 focus:border-[#E2C275] bg-black/40 text-white placeholder:text-neutral-500 rounded-lg px-3 py-2 text-xs font-mono outline-none">
                   </div>
                   <div>
-                    <label class="block text-[10px] tracking-[0.14em] uppercase text-[#757575] mb-1">Ulangi Password Baru</label>
-                    <input type="password" id="confirmPasswordInput" placeholder="Ketik ulang" class="w-full border border-[#E8E6E1] bg-white rounded-lg px-3 py-2 text-xs font-mono outline-none">
+                    <label class="block text-[10px] tracking-[0.14em] uppercase text-neutral-400 mb-1">Ulangi Password Baru</label>
+                    <input type="password" id="confirmPasswordInput" placeholder="Ketik ulang" class="w-full border border-white/10 focus:border-[#E2C275] bg-black/40 text-white placeholder:text-neutral-500 rounded-lg px-3 py-2 text-xs font-mono outline-none">
                   </div>
                 </div>
-                <button id="changePassBtn" type="button" onclick="handleChangePassword()" class="cursor-pointer w-full border border-[#1A1A1A] text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white py-2.5 rounded-lg text-[11px] font-medium tracking-[0.16em] uppercase transition-colors">
+                <button id="changePassBtn" type="button" onclick="handleChangePassword()" class="cursor-pointer w-full border border-white/25 text-white hover:border-[#E2C275] hover:bg-[#E2C275] hover:text-black py-2.5 rounded-lg text-[11px] font-medium tracking-[0.16em] uppercase transition-all">
                   Perbarui Password
                 </button>
               </div>
@@ -447,8 +449,8 @@
           </div>
 
           <div>
-            <h3 class="text-xs tracking-[0.16em] uppercase font-semibold text-[#1A1A1A] mb-3">Daftar Akun Admin Terdaftar</h3>
-            <div id="adminUsersListContainer" class="border border-[#E8E6E1] rounded-xl divide-y divide-[#E8E6E1] bg-[#FAF9F6] overflow-hidden"></div>
+            <h3 class="text-xs tracking-[0.16em] uppercase font-semibold text-white mb-3">Daftar Akun Admin Terdaftar</h3>
+            <div id="adminUsersListContainer" class="border border-white/10 rounded-xl divide-y divide-white/10 bg-white/[0.02] overflow-hidden"></div>
           </div>
         </div>
       </section>
@@ -1064,10 +1066,10 @@
         : '';
 
       row.innerHTML =
-        '<span class="cover-row-label w-20 text-[10px] font-mono uppercase tracking-wider text-[#757575] shrink-0">Cover ' + idx + '</span>' +
-        '<input type="text" value="' + String(value || '').replace(/"/g, '&quot;') + '" oninput="updateCoverRowPreview(this)" placeholder="Paste link foto Google Drive untuk Cover ' + idx + '..." class="cover-link-field flex-1 border border-[#E8E6E1] focus:border-[#1A1A1A] bg-[#FAF9F6] focus:bg-white rounded-lg px-3 py-2 text-xs font-mono outline-none">' +
-        '<img src="' + previewThumb + '" alt="" class="cover-row-thumb w-11 h-8 rounded object-cover border border-[#E8E6E1] bg-neutral-100 ' + (previewThumb ? '' : 'hidden') + '">' +
-        '<button type="button" onclick="removeCoverInputRow(this)" title="Hapus baris" class="cursor-pointer text-xs text-[#757575] hover:text-[#D94E4E] px-2 py-1">✕</button>';
+        '<span class="cover-row-label w-20 text-[10px] font-mono uppercase tracking-wider text-neutral-400 shrink-0">Cover ' + idx + '</span>' +
+        '<input type="text" value="' + String(value || '').replace(/"/g, '&quot;') + '" oninput="updateCoverRowPreview(this)" placeholder="Paste link foto Google Drive untuk Cover ' + idx + '..." class="cover-link-field flex-1 border border-white/10 focus:border-[#E2C275] bg-white/[0.04] focus:bg-white/[0.08] text-white placeholder:text-neutral-500 rounded-lg px-3 py-2 text-xs font-mono outline-none transition-colors">' +
+        '<img src="' + previewThumb + '" alt="" class="cover-row-thumb w-11 h-8 rounded object-cover border border-white/15 bg-neutral-900 ' + (previewThumb ? '' : 'hidden') + '">' +
+        '<button type="button" onclick="removeCoverInputRow(this)" title="Hapus baris" class="cursor-pointer text-xs text-neutral-400 hover:text-rose-400 px-2 py-1 transition-colors">✕</button>';
 
       container.appendChild(row);
     }
@@ -1111,6 +1113,7 @@
     }
 
     function startNewEventForm() {
+      activeFolderId = '';
       document.getElementById('adminGdriveInput').value = '';
       document.getElementById('extractedFolderIdDisplay').innerText = '-';
       document.getElementById('adminGalleryTitleInput').value = '';
@@ -1120,7 +1123,7 @@
       populateCoverInputs('');
       document.getElementById('clientShareLinkOutput').value = webAppBaseUrl || '';
       document.getElementById('adminGdriveInput').focus();
-      showToast('Form siap untuk Event Gallery baru', '+');
+      showToast('Form siap untuk Event baru', '+');
     }
 
     function fetchAllProjects() {
@@ -1144,26 +1147,27 @@
       const container = document.getElementById('savedProjectsListContainer');
       document.getElementById('projectCountBadge').innerText = '(' + projects.length + ' Event)';
       if (!projects || projects.length === 0) {
-        container.innerHTML = '<div class="md:col-span-2 bg-[#FAF9F6] border border-[#E8E6E1] rounded-lg p-4 text-center text-xs text-[#757575]">Belum ada event tersimpan. Masukkan link folder GDrive acara di atas lalu klik Simpan Event.</div>';
+        container.innerHTML = '<div class="md:col-span-2 bg-white/[0.03] border border-white/10 rounded-xl p-4 text-center text-xs text-neutral-400">Belum ada event tersimpan. Masukkan link folder GDrive acara di atas lalu klik Simpan Event.</div>';
         return;
       }
 
       container.innerHTML = projects.map(function(proj, idx) {
         const isCurrent = proj.folderId === activeFolderId;
         const coverInfo = proj.coverCount > 0 ? ' &bull; ' + proj.coverCount + ' Cover Slideshow' : '';
-        return '<div class="bg-[#FAF9F6] border ' + (isCurrent ? 'border-[#1A1A1A]' : 'border-[#E8E6E1]') + ' rounded-lg p-4 flex flex-col justify-between gap-3">' +
+        return '<div class="bg-white/[0.03] border ' + (isCurrent ? 'border-[#E2C275]/70 ring-1 ring-[#E2C275]/25' : 'border-white/10') + ' rounded-xl p-4 flex flex-col justify-between gap-3 transition-all">' +
           '<div>' +
             '<div class="flex items-start justify-between gap-2">' +
-              '<strong class="font-serif text-lg text-[#1A1A1A] leading-snug">' + proj.galleryTitle + '</strong>' +
-              (isCurrent ? '<span class="bg-[#1A1A1A] text-white text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 rounded whitespace-nowrap">Aktif</span>' : '') +
+              '<strong class="font-serif text-xl text-white leading-snug">' + proj.galleryTitle + '</strong>' +
+              (isCurrent ? '<span class="bg-[#E2C275] text-black text-[9px] font-semibold tracking-[0.14em] uppercase px-2.5 py-0.5 rounded-full whitespace-nowrap">Aktif</span>' : '') +
             '</div>' +
-            '<p class="text-[11px] text-[#757575] mt-1">' + proj.eventSubtitle + ' &bull; ' + (proj.allowDownload ? 'Download ON' : 'View Only') + coverInfo + '</p>' +
-            '<p class="text-[10px] font-mono text-[#757575] truncate mt-0.5">ID: ' + proj.folderId + '</p>' +
+            '<p class="text-[11px] text-neutral-400 mt-1">' + proj.eventSubtitle + ' &bull; ' + (proj.allowDownload ? 'Download ON' : 'View Only') + coverInfo + '</p>' +
+            '<p class="text-[10px] font-mono text-neutral-500 truncate mt-0.5">ID: ' + proj.folderId + '</p>' +
           '</div>' +
-          '<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E8E6E1]">' +
-            '<button type="button" onclick="copyProjectLink(' + idx + ')" class="cursor-pointer bg-[#1A1A1A] text-white hover:bg-neutral-800 px-3 py-1.5 rounded text-[10px] tracking-[0.14em] uppercase">Copy Link Event</button>' +
-            '<button type="button" onclick="editSavedProject(' + idx + ')" class="cursor-pointer bg-white border border-[#E8E6E1] hover:border-[#1A1A1A] px-3 py-1.5 rounded text-[10px] tracking-[0.14em] uppercase">Edit / Buka</button>' +
-            '<button type="button" onclick="handleDeleteProject(\'' + proj.folderId + '\')" class="cursor-pointer ml-auto text-[10px] tracking-[0.14em] uppercase text-[#D94E4E] hover:underline px-1.5 py-1">Hapus</button>' +
+          '<div class="flex flex-wrap items-center gap-2 pt-2.5 border-t border-white/10">' +
+            '<button type="button" onclick="copyProjectLink(' + idx + ')" class="cursor-pointer bg-white text-black hover:bg-[#E2C275] px-3 py-1.5 rounded-lg text-[10px] font-semibold tracking-[0.14em] uppercase transition-colors">Copy Link Event</button>' +
+            '<button type="button" onclick="openProjectInBrowser(' + idx + ')" title="Buka Galeri di Tab Baru" class="cursor-pointer bg-white/[0.06] text-white border border-white/15 hover:border-[#E2C275] hover:text-[#E2C275] px-3 py-1.5 rounded-lg text-[10px] tracking-[0.14em] uppercase inline-flex items-center gap-1 transition-colors"><span>Open</span><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></button>' +
+            '<button type="button" onclick="editSavedProject(' + idx + ')" class="cursor-pointer bg-white/[0.06] text-white border border-white/15 hover:border-white px-3 py-1.5 rounded-lg text-[10px] tracking-[0.14em] uppercase transition-colors">Edit / Buka</button>' +
+            '<button type="button" onclick="handleDeleteProject(\'' + proj.folderId + '\')" class="cursor-pointer ml-auto text-[10px] tracking-[0.14em] uppercase text-rose-400 hover:text-rose-300 hover:underline px-1.5 py-1">Hapus</button>' +
           '</div>' +
         '</div>';
       }).join('');
@@ -1181,6 +1185,13 @@
       document.execCommand('copy');
       document.body.removeChild(temp);
       showToast('Link "' + proj.galleryTitle + '" disalin!');
+    }
+
+    function openProjectInBrowser(idx) {
+      const proj = cachedProjectsList[idx];
+      if (!proj) return;
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      window.open(baseUrl + '?folder=' + proj.folderId, '_blank', 'noopener,noreferrer');
     }
 
     function editSavedProject(idx) {
@@ -1247,6 +1258,16 @@
       showToast('Link Event Gallery berhasil disalin!');
     }
 
+    function openShareLinkInBrowser() {
+      const currentFolder = extractFolderId(document.getElementById('adminGdriveInput').value) || activeFolderId;
+      updateShareLink(currentFolder);
+      if (!currentFolder) {
+        return showToast('Masukkan link folder Google Drive terlebih dahulu sebelum membuka galeri', '!');
+      }
+      const baseUrl = window.location.href.split('#')[0].split('?')[0];
+      window.open(baseUrl + '?folder=' + currentFolder, '_blank', 'noopener,noreferrer');
+    }
+
     function saveAdminSettings() {
       const folderInput = document.getElementById('adminGdriveInput').value.trim();
       const titleInput = document.getElementById('adminGalleryTitleInput').value.trim();
@@ -1255,8 +1276,9 @@
       const allowDlInput = document.getElementById('adminAllowDownloadInput').checked;
       const coverLinksInput = collectCoverLinksFromAdmin();
 
-      const extracted = extractFolderId(folderInput);
-      if (!extracted) return showToast('Masukkan link atau ID folder Google Drive yang valid', '!');
+      if (!extractFolderId(folderInput)) {
+        return showToast('Masukkan link atau ID folder Google Drive yang valid', '!');
+      }
 
       const btn = document.getElementById('saveAdminBtn');
       btn.disabled = true;
@@ -1271,7 +1293,7 @@
         currentCoverLinksRaw = res.config.coverLinks || '';
         document.getElementById('previewClientGalleryBtn').classList.remove('hidden');
         updateShareLink(res.config.folderId);
-        showToast('Event Gallery & Cover Slideshow tersimpan!');
+        showToast('Event Gallery & Slideshow Cover tersimpan!');
         loadGalleryFromDrive(res.config.folderId);
         fetchAllProjects();
       };
@@ -1286,7 +1308,7 @@
         google.script.run
           .withSuccessHandler(onSuccess)
           .withFailureHandler(onFailure)
-          .saveEventConfig(verifiedAdminUser, verifiedAdminPass, folderInput, titleInput, subtitleInput, quoteInput, allowDlInput, '', coverLinksInput, 'id', '');
+          .saveEventConfig(verifiedAdminUser, verifiedAdminPass, folderInput, titleInput, subtitleInput, quoteInput, allowDlInput, coverLinksInput);
         return;
       }
 
@@ -1299,10 +1321,7 @@
         subtitleInput: subtitleInput,
         quoteInput: quoteInput,
         allowDlInput: allowDlInput,
-        waInput: '',
-        coverLinksInput: coverLinksInput,
-        langInput: 'id',
-        chaptersInput: ''
+        coverLinksInput: coverLinksInput
       }).then(onSuccess).catch(onFailure);
     }
 
@@ -1312,16 +1331,16 @@
       document.getElementById('adminUserCountBadge').innerText = users.length + ' Akun';
       container.innerHTML = users.map(function(u) {
         const isCurrent = u.username.toLowerCase() === verifiedAdminUser.toLowerCase();
-        return '<div class="px-4 py-3 flex items-center justify-between gap-3 bg-white">' +
+        return '<div class="px-4 py-3.5 flex items-center justify-between gap-3 bg-white/[0.02]">' +
           '<div>' +
             '<div class="flex items-center gap-2">' +
-              '<span class="font-mono text-xs font-semibold text-[#1A1A1A]">' + u.username + '</span>' +
-              '<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E8E6E1] text-[#757575]">' + u.role + '</span>' +
-              (isCurrent ? '<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Sedang Aktif</span>' : '') +
+              '<span class="font-mono text-xs font-semibold text-white">' + u.username + '</span>' +
+              '<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.06] border border-white/10 text-[#E2C275]">' + u.role + '</span>' +
+              (isCurrent ? '<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Sedang Aktif</span>' : '') +
             '</div>' +
-            '<p class="text-[10px] text-[#757575] mt-0.5">Terdaftar: ' + (u.createdAt || '-') + '</p>' +
+            '<p class="text-[10px] text-neutral-500 mt-0.5">Terdaftar: ' + (u.createdAt || '-') + '</p>' +
           '</div>' +
-          (!isCurrent ? '<button type="button" onclick="handleDeleteAdminUser(\'' + u.username + '\')" class="cursor-pointer text-[10px] tracking-[0.14em] uppercase text-[#D94E4E] hover:underline px-2 py-1">Hapus</button>' : '') +
+          (!isCurrent ? '<button type="button" onclick="handleDeleteAdminUser(\'' + u.username + '\')" class="cursor-pointer text-[10px] tracking-[0.14em] uppercase text-rose-400 hover:text-rose-300 hover:underline px-2 py-1">Hapus</button>' : '') +
         '</div>';
       }).join('');
     }
